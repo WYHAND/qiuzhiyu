@@ -1,0 +1,171 @@
+.qzy-tutor {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--text);
+  background: var(--surface);
+  font: 14px/1.6 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+.qzy-tutor *, .qzy-tutor *::before, .qzy-tutor *::after { box-sizing: border-box; }
+.qzy-tutor [hidden] { display: none !important; }
+.qzy-tutor button, .qzy-tutor input, .qzy-tutor textarea { font: inherit; }
+.qzy-tutor button {
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+.qzy-tutor button:hover:not(:disabled) { background: var(--hover); }
+.qzy-tutor button:focus-visible, .qzy-tutor textarea:focus-visible, .qzy-tutor input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.qzy-tutor button:disabled { opacity: .55; cursor: default; }
+.qzy-tutor-head {
+  flex: none;
+  min-height: 48px;
+  padding: 7px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  background: var(--surface);
+}
+.qzy-tutor-head h2 { margin: 0; color: var(--text); font-size: 15px; font-weight: 650; }
+.qzy-tutor-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.qzy-lesson { padding: 16px 18px 8px; color: var(--text); }
+.qzy-lesson-label, .qzy-lesson-step, .qzy-current-step > div > span {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+.qzy-lesson h3 { margin: 7px 0 12px; color: var(--text); font-size: 24px; line-height: 1.38; font-weight: 650; overflow-wrap: anywhere; }
+.qzy-lesson p { margin: 5px 0 9px; color: var(--text); font-size: 14px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.qzy-lesson-step { margin: 5px 0; color: var(--accent); }
+.qzy-topic-label { display: block; margin: 10px 0 4px; color: var(--muted); font-size: 12px; }
+.qzy-tutor input, .qzy-tutor textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--field);
+  resize: vertical;
+}
+.qzy-tutor input::placeholder, .qzy-tutor textarea::placeholder { color: var(--muted); opacity: .8; }
+.qzy-topic-label input { min-height: 34px; margin-top: 4px; font-size: 13px; }
+.qzy-current-step { margin-top: 12px; padding: 0 0 2px; }
+.qzy-current-step > div { margin: 9px 0; }
+.qzy-current-step > div > span { display: block; }
+.qzy-current-step p { margin: 2px 0 0; }
+.qzy-question { padding: 8px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.qzy-tutor-start, .qzy-next-step, .qzy-send {
+  border-color: var(--button-bg) !important;
+  color: var(--button-text) !important;
+  background: var(--button-bg) !important;
+}
+.qzy-tutor-start, .qzy-next-step { margin: 7px 8px 4px 0; }
+.qzy-conversation {
+  height: auto;
+  min-height: 0;
+  color: var(--text);
+}
+.qzy-turn { margin: 15px 0; padding-left: 12px; border-left: 2px solid var(--line); }
+.qzy-message { margin: 0 0 10px; }
+.qzy-message-author { margin-bottom: 3px; color: var(--muted); font-size: 11px; }
+.qzy-turn .qzy-message:nth-child(2) .qzy-message-author { color: var(--accent); }
+.qzy-message-body { color: var(--text); font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.qzy-message-body p { margin: 0 0 8px; white-space: pre-wrap; }
+.qzy-message-body p:last-child { margin-bottom: 0; }
+.qzy-code-block {
+  max-width: 100%;
+  margin: 9px 0;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--editor-bg);
+  white-space: pre;
+}
+.qzy-code-block code { color: var(--text); font: 12px/1.6 Consolas, "Cascadia Code", monospace; }
+.qzy-code-language { display: block; margin-bottom: 5px; color: var(--muted); font: 11px/1.4 "Microsoft YaHei UI", sans-serif; }
+.qzy-references { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 8px; }
+.qzy-reference { min-height: 27px !important; padding: 3px 7px !important; border-color: transparent !important; color: var(--accent) !important; background: transparent !important; text-align: left; font-size: 12px !important; }
+.qzy-reference:hover { background: var(--hover) !important; }
+.qzy-practice-step { margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--line); }
+.qzy-practice-step h4 { margin: 0 0 4px; font-size: 14px; font-weight: 650; }
+.qzy-practice-step .qzy-expected { color: var(--muted); font-size: 12px; }
+.qzy-lesson-history { margin-top: 20px; padding-top: 12px; color: var(--muted); border-top: 1px solid var(--line); }
+.qzy-lesson-history summary { cursor: pointer; }
+.qzy-lesson-intro code, .qzy-practice-step code, .qzy-message-body code {
+  font-family: Consolas, monospace;
+}
+.qzy-code-example { display: grid; }
+.qzy-code-example .qzy-copy-example { justify-self: end; font-size: 12px; }
+.qzy-composer {
+  flex: none;
+  position: relative;
+  z-index: 1;
+  padding: 9px 12px 10px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.qzy-composer textarea { display: block; min-height: 62px; max-height: 180px; font-size: 14px; line-height: 1.5; }
+.qzy-composer-bottom { display: flex; align-items: flex-end; justify-content: flex-end; gap: 9px; margin-top: 7px; }
+.qzy-tutor-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.qzy-tutor .qzy-tutor-status button {
+  min-height: 28px;
+  border-color: transparent;
+  padding-inline: 5px;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.qzy-send { min-height: 30px !important; padding: 4px 12px !important; font-size: 12px !important; }
+.qzy-attachment {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--output-bg);
+  font-size: 11px;
+}
+.qzy-attachment-remove { flex: none; min-height: 25px !important; padding: 2px 7px !important; font-size: 11px !important; }
+.qzy-attachment details { min-width: 0; }
+.qzy-attachment summary { cursor: pointer; color: var(--text); }
+.qzy-attachment pre { max-height: 110px; overflow: auto; color: var(--text); background: var(--editor-bg); white-space: pre-wrap; }
+@media (max-height: 660px) {
+  .qzy-lesson { padding: 10px 14px 4px; }
+  .qzy-composer { padding: 7px 10px; }
+  .qzy-composer textarea { min-height: 48px; }
+}

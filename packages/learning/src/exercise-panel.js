@@ -1,0 +1,10 @@
+import { EXERCISE_LANGUAGES } from './exercise-library-labels.js';
+
+const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+export function renderExercisePanel(library, language) {
+  const current = library.exercises.find(item => item.id === library.activeId);
+  language = EXERCISE_LANGUAGES[language] ? language : current?.language || 'c';
+  const rows = library.exercises.filter(item => item.language === language);
+  return `<div class="qzy-library"><aside class="qzy-library-languages"><b>按语言学习</b>${Object.entries(EXERCISE_LANGUAGES).map(([key,label]) => `<button data-act="exercise-category" data-language="${key}" aria-pressed="${key === language}"><span>${escape(label)}</span><small>${library.exercises.filter(item=>item.language===key).length}</small></button>`).join('')}</aside><section class="qzy-library-main"><div class="qzy-library-title"><div><h2>${escape(EXERCISE_LANGUAGES[language])}</h2><p>每个练习分别保存代码和老师的讲解。</p></div></div><div class="qzy-library-items">${rows.map(item => `<article class="qzy-library-item"><div><b>${escape(item.name)}</b><small>${item.id===library.activeId?'当前练习':escape(item.relative)}</small></div><div><button data-act="exercise-rename" data-id="${escape(item.id)}">重命名</button><button class="qzy-primary" data-act="exercise-open" data-id="${escape(item.id)}">${item.id===library.activeId?'回到练习':'继续学习'}</button></div></article>`).join('') || '<p class="qzy-library-empty">还没有练习，从下面新建一个。</p>'}</div><form class="qzy-library-create" data-slot="exercise-create-form"><label>新建练习<input data-slot="exercise-name" maxlength="60" placeholder="自动命名为练习1、练习2……"></label><button type="submit" class="qzy-primary">新建并开始</button><input data-slot="exercise-category" type="hidden" value="${language}"></form><p class="qzy-library-note">切换练习时自动保存代码。</p><div class="qzy-row"><button data-act="exercise-folder">打开当前练习文件夹 ↗</button></div><p data-slot="exercise-error" role="status"></p></section></div>`;
+}

@@ -1,0 +1,16 @@
+node_modules/
+apps/desktop/lib/
+apps/desktop/src-gen/
+apps/desktop/webpack.config.js
+apps/desktop/gen-webpack.config.js
+apps/desktop/gen-esbuild.*.mjs
+apps/desktop/out/
+plugins/
+.theia/
+artifacts/
+*.log
+docs/package/
+docs/theia-core.tgz
+docs/application-props.ts
+docs/electron-api.ts
+docs/electron-main-application.ts

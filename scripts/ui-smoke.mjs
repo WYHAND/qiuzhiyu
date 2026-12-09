@@ -1,0 +1,34 @@
+import puppeteer from 'puppeteer-core';
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+await fs.mkdir('artifacts', { recursive: true });
+const browser = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null });
+const pages = await browser.pages();
+const page = pages.find(p => p.url().includes('/lib/frontend/index.html'));
+if (!page) throw new Error('未找到求知玉窗口。');
+const errors = [];
+page.on('pageerror', e => errors.push(e.message));
+await page.reload({ waitUntil: 'domcontentloaded' });
+await page.waitForSelector('.qzy-two', { timeout: 25000 });
+await page.waitForFunction(() => document.querySelector('[data-slot="message"]')?.textContent.startsWith('就绪'), { timeout: 20000 });
+await page.screenshot({ path: 'artifacts/求知玉-原型.png' });
+const layout = await page.evaluate(() => {
+  const rect=s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom};};
+  return {panes:document.querySelectorAll('.qzy-block').length,codeHidden:document.querySelector('[data-stage="code"]').hidden,effectHidden:document.querySelector('[data-stage="effect"]').hidden,mentor:rect('.qzy-mentor'),result:rect('.qzy-result'),practice:rect('.qzy-practice'),background:getComputedStyle(document.querySelector('.qzy-two')).backgroundColor,message:document.querySelector('[data-slot="message"]').textContent};
+});
+assert.equal(layout.panes,3);
+assert.equal(layout.codeHidden,false);
+assert.equal(layout.effectHidden,false);
+assert(layout.mentor.x < layout.result.x);
+assert.equal(layout.result.x,layout.practice.x);
+assert(layout.result.bottom <= layout.practice.y);
+assert(layout.practice.height > 190);
+assert.equal(layout.background,'rgb(243, 242, 238)');
+assert.deepEqual(errors,[]);
+const editorReady = await page.evaluate(() => {
+  const editor = document.querySelector('.qzy-editor .monaco-editor');
+  return editor && editor.getBoundingClientRect().width > 300 && document.querySelectorAll('.qzy-editor .view-line').length > 0;
+});
+assert(editorReady, 'Default code area must already be editable, without opening a project');
+console.log(JSON.stringify({ title: await page.title(), layout, errors }, null, 2));
+await browser.disconnect();

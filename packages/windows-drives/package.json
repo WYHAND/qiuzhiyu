@@ -1,0 +1,8 @@
+{
+  "name": "drivelist",
+  "version": "12.0.2",
+  "private": true,
+  "main": "index.cjs",
+  "license": "MIT",
+  "description": "求知玉 Windows 文件夹选择所需的盘符枚举适配，不使用原生编译模块"
+}
